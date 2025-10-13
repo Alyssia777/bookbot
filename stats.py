@@ -4,6 +4,28 @@ def get_book_text(path_to_file):
     return file_contents
 def get_num_words(path_to_file):
     return len(get_book_text(path_to_file).split())
+def word_report(path_to_file):
+    word_list = get_book_text(path_to_file).split()
+    word_dict = {}
+    word_dict_list = []
+    for word in word_list:
+        word = word.lower()
+        if word in word_dict:
+            word_dict[word] += 1
+        else:
+            word_dict[word] = 1
+    for element in word_dict:
+        item = {"word": element, "num": word_dict[element]}
+        word_dict_list.append(item)
+    def sort_on(items):
+        return items["num"]
+    sorted_dict = word_dict_list.sort(key=sort_on, reverse=True)
+    print("Word Frequency Report")
+    print("============= START ===============")
+    for item in word_dict_list:
+        if item["num"] > 30:
+            print(f"{item['word']}: {item['num']}")
+    print("============= END ===============")
 def char_count(path_to_file):
     book_string = get_book_text(path_to_file).lower()
     char_dict = {}
